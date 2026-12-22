@@ -20,9 +20,11 @@ button { color: inherit; }
 a { color: inherit; text-decoration: none; }
 .app-shell, .auth-shell { max-width: 1320px; margin: auto; padding: 0 48px; }
 .topbar { height: 78px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eae4db; }
-.brand { display: flex; gap: 12px; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
-.brand-light { font-weight: 400; color: #897b71; }
-.brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #e6a184; color: white; font-family: Georgia, serif; font-size: 18px; font-style: italic; }
+.brand { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
+.brand-name { display: grid; gap: 2px; font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.05; }
+.brand-light { font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: -.15px; font-weight: 500; color: #6d5a50; }
+.brand-mark { width: 40px; height: 40px; flex: 0 0 40px; overflow: hidden; clip-path: polygon(50% 0%, 60% 5%, 70% 6%, 77% 12%, 79% 21%, 88% 27%, 96% 35%, 100% 45%, 96% 55%, 100% 65%, 94% 75%, 84% 79%, 80% 89%, 68% 93%, 59% 99%, 50% 95%, 40% 100%, 30% 94%, 20% 90%, 17% 80%, 7% 75%, 0% 65%, 4% 54%, 0% 43%, 5% 33%, 14% 27%, 19% 17%, 29% 14%, 35% 6%); }
+.brand-mark img { display: block; width: 62px; height: auto; max-width: none; transform: translate(-12px, -5px); }
 .topbar-right { display: flex; align-items: center; gap: 15px; }
 .save-note, .local-badge { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
 .save-dot { width: 7px; height: 7px; flex: 0 0 7px; background: #7e9b71; border-radius: 50%; }
@@ -64,12 +66,17 @@ h1 em { color: var(--orange); font-weight: 500; }
 .section-heading h2, .christmas-intro h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.3px; }
 .count-pill { display: inline-grid; place-items: center; vertical-align: 3px; background: #f4eee6; color: #8b776a; border-radius: 20px; height: 19px; min-width: 22px; padding: 0 6px; font: 600 10px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
 .compact-field { display: flex; align-items: center; gap: 9px; color: #81756d; font-size: 10px; font-weight: 600; }
+.period-filters { display: flex; align-items: center; gap: 12px; }
+.ytd-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ytd-metrics + .category-summary { margin: -7px 0 0; }
 .compact-field input, .compact-field select, .filter-label select { min-height: 35px; padding: 7px 10px; background-color: #fffefa; border: 1px solid var(--line); border-radius: 6px; color: #746960; font-size: 11px; }
 .category-summary { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0; }
 .category-chip { background: #f8f3ec; border-radius: 20px; color: #89776b; padding: 7px 10px; font-size: 10px; }
 .category-chip b { color: var(--ink); margin-left: 5px; }
 .report-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .report-columns h3 { margin: 4px 0 7px; font-size: 11px; }
+.annual-breakdown { margin: 14px 0; }
+.annual-breakdown h3 { margin: 0 0 6px; font-size: 11px; }
 .compact-list { display: grid; gap: 6px; }
 .compact-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid #f1ebe4; font-size: 10px; }
 .compact-row:last-child { border-bottom: 0; }
@@ -134,14 +141,13 @@ tbody tr:last-child td { border-bottom: 0; }
 .inline-form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .inline-form .field { min-width: 120px; flex: 1 1 145px; }
 .inline-form .field.grow { flex: 2 1 220px; }
-.inline-form .field.manager-date { display: none; }
-.is-manager .inline-form .field.manager-date { display: flex; }
+.inline-form .field.expense-date-field { display: flex; }
 .inline-form > .button { flex: 0 0 auto; }
 .inline-form .form-message { flex-basis: 100%; }
 .expense-table-wrap { margin-top: 13px; }
 .christmas-intro { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 5px 0 2px; }
 .christmas-intro .muted-copy { margin: 7px 0 0; }
-.christmas-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.christmas-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .import-form { display: flex; align-items: end; gap: 11px; flex-wrap: wrap; }
 .import-form .field.grow { flex: 1; }
 .import-form input[type=file] { min-width: 250px; height: auto; padding: 8px; }
@@ -194,6 +200,8 @@ footer { display: flex; justify-content: space-between; gap: 15px; padding: 22px
   .metric-label { font-size: 9px; }
   .panel, .insights-panel { padding: 16px 13px; }
   .section-heading { align-items: start; }
+  .period-filters { flex-direction: column; align-items: stretch; gap: 7px; }
+  .period-filters .compact-field { flex-direction: row; justify-content: space-between; align-items: center; }
   .section-heading h2, .christmas-intro h2 { font-size: 20px; }
   .compact-field { align-items: start; flex-direction: column; gap: 5px; }
   .report-columns, .work-grid { grid-template-columns: 1fr; gap: 13px; }
@@ -208,9 +216,34 @@ footer { display: flex; justify-content: space-between; gap: 15px; padding: 22px
   .import-form input[type=file] { min-width: 0; }
   .inline-form { align-items: stretch; }
   .inline-form .field, .inline-form .field.grow { flex: 1 1 calc(50% - 8px); }
-  .is-manager .inline-form .field.manager-date { flex: 1 1 calc(50% - 8px); }
+  .inline-form .field.expense-date-field { flex: 1 1 calc(50% - 8px); }
   .inline-form > .button { align-self: end; }
   footer { flex-direction: column; padding: 18px 0; }
   .auth-card { padding: 22px 18px; }
   .dialog-fields { grid-template-columns: 1fr; }
 }
+
+/* Keep the interface comfortable to read on both desktop and mobile. */
+body { font-size: 15px; }
+.brand, .brand-name { font-size: 17px; }
+.brand-light { font-size: 14px; }
+.save-note, .local-badge, .account-label, .form-hint, .auth-foot, footer { font-size: 12px; }
+.button { font-size: 13px; }
+.button-small { font-size: 12px; }
+.eyebrow { font-size: 11px; }
+.intro-copy { font-size: 15px; }
+.module-tab { font-size: 14px; }
+.metric-label, .compact-field, .category-chip, .compact-row, .compact-row b, .compact-row strong { font-size: 12px; }
+.metric-card p, .compact-row small, .row-actions button, .text-action, .muted-copy,
+.insight-card span, .insight-card small, .order-customer, .block-muted, .date-cell,
+.status-select, .field, .form-message, .source-label, .import-preview > p,
+.empty-state p, .empty-inline, .auth-copy { font-size: 12px; }
+.compact-field input, .compact-field select, .filter-label select, .field input,
+.field select, .input-prefix input, .input-prefix > span { font-size: 13px; }
+th { font-size: 10px; }
+td, .order-name { font-size: 12px; }
+
+.summary-total-row { border-top: 2px solid #292626; font-weight: 800; }
+.imported-rows { margin-top: 12px; }
+.imported-rows > summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 9px 2px; cursor: pointer; font-weight: 700; }
+.imported-rows[open] > summary { border-bottom: 1px solid #e5dfd7; }
